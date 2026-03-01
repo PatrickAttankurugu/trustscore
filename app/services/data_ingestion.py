@@ -5,7 +5,7 @@ import json
 from sqlalchemy import select, func, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.data_point import DataPoint, SourceTypeEnum, DataCategoryEnum
+from app.models.data_point import DataPoint, SourceType, DataCategory
 from app.models.consent import Consent
 from app.models.subject import Subject
 from app.security.encryption import encrypt_field
@@ -54,8 +54,8 @@ async def ingest_data_point(
     data_point = DataPoint(
         id=uuid4(),
         subject_id=subject_id,
-        source_type=SourceTypeEnum(source_type),
-        category=DataCategoryEnum(category),
+        source_type=SourceType(source_type),
+        category=DataCategory(category),
         amount=amount,
         currency=currency,
         metadata_=metadata,

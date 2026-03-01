@@ -6,7 +6,7 @@ from sqlalchemy import select, func, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ml.features.base import BaseFeatureGroup
-from app.models.data_point import DataPoint, SourceTypeEnum
+from app.models.data_point import DataPoint, SourceType
 
 
 class TransactionFeatures(BaseFeatureGroup):
@@ -28,7 +28,7 @@ class TransactionFeatures(BaseFeatureGroup):
                 and_(
                     DataPoint.subject_id == subject_id,
                     DataPoint.source_type.in_([
-                        SourceTypeEnum.mobile_money, SourceTypeEnum.ecommerce
+                        SourceType.MOBILE_MONEY, SourceType.ECOMMERCE
                     ]),
                     DataPoint.timestamp >= cutoffs[90],
                 )

@@ -4,7 +4,7 @@ from uuid import UUID, uuid4
 from sqlalchemy import select, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models.credit_score import CreditScore, RiskTierEnum
+from app.models.credit_score import CreditScore, RiskTier
 from app.models.data_point import DataPoint
 from app.ml.features import ALL_FEATURE_GROUPS, FeatureStoreService
 from app.ml.serving.predictor import get_predictor
@@ -57,7 +57,7 @@ async def generate_score(
         subject_id=subject_id,
         score=prediction["score"],
         confidence=prediction["confidence"],
-        risk_tier=RiskTierEnum(prediction["risk_tier"]),
+        risk_tier=RiskTier(prediction["risk_tier"]),
         segment_used=prediction["segment_used"],
         model_version=prediction["model_version"],
         top_factors=[f for f in top_factors],

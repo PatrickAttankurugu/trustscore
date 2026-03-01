@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.config import get_settings
-from app.models.user import User, UserRoleEnum
+from app.models.user import User, UserRole
 from app.models.api_key import APIKey
 
 settings = get_settings()
@@ -77,7 +77,7 @@ async def create_user(
         email=email,
         hashed_password=hash_password(password),
         full_name=full_name,
-        role=UserRoleEnum(role),
+        role=UserRole(role),
         is_active=True,
     )
     session.add(user)

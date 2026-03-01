@@ -6,7 +6,7 @@ from sqlalchemy import select, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ml.features.base import BaseFeatureGroup
-from app.models.data_point import DataPoint, SourceTypeEnum, DataCategoryEnum
+from app.models.data_point import DataPoint, SourceType, DataCategory
 
 
 class PaymentConsistencyFeatures(BaseFeatureGroup):
@@ -23,8 +23,8 @@ class PaymentConsistencyFeatures(BaseFeatureGroup):
             select(DataPoint).where(
                 and_(
                     DataPoint.subject_id == subject_id,
-                    DataPoint.source_type == SourceTypeEnum.utility,
-                    DataPoint.category == DataCategoryEnum.payment,
+                    DataPoint.source_type == SourceType.UTILITY,
+                    DataPoint.category == DataCategory.PAYMENT,
                     DataPoint.timestamp >= cutoff,
                 )
             ).order_by(DataPoint.timestamp)
@@ -36,8 +36,8 @@ class PaymentConsistencyFeatures(BaseFeatureGroup):
             select(DataPoint).where(
                 and_(
                     DataPoint.subject_id == subject_id,
-                    DataPoint.source_type == SourceTypeEnum.telecom,
-                    DataPoint.category == DataCategoryEnum.purchase,
+                    DataPoint.source_type == SourceType.TELECOM,
+                    DataPoint.category == DataCategory.PURCHASE,
                     DataPoint.timestamp >= cutoff,
                 )
             ).order_by(DataPoint.timestamp)

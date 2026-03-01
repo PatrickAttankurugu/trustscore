@@ -5,7 +5,7 @@ from sqlalchemy import select, and_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.ml.features.base import BaseFeatureGroup
-from app.models.data_point import DataPoint, SourceTypeEnum, DataCategoryEnum
+from app.models.data_point import DataPoint, SourceType, DataCategory
 
 
 class NetworkFeatures(BaseFeatureGroup):
@@ -23,7 +23,7 @@ class NetworkFeatures(BaseFeatureGroup):
             select(DataPoint).where(
                 and_(
                     DataPoint.subject_id == subject_id,
-                    DataPoint.source_type == SourceTypeEnum.telecom,
+                    DataPoint.source_type == SourceType.TELECOM,
                     DataPoint.timestamp >= cutoff_30,
                 )
             )
@@ -35,8 +35,8 @@ class NetworkFeatures(BaseFeatureGroup):
             select(DataPoint).where(
                 and_(
                     DataPoint.subject_id == subject_id,
-                    DataPoint.source_type == SourceTypeEnum.mobile_money,
-                    DataPoint.category == DataCategoryEnum.transfer,
+                    DataPoint.source_type == SourceType.MOBILE_MONEY,
+                    DataPoint.category == DataCategory.TRANSFER,
                     DataPoint.timestamp >= cutoff_90,
                 )
             )

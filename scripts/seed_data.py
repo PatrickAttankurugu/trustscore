@@ -9,10 +9,10 @@ from uuid import uuid4
 
 from sqlalchemy import text
 from app.database import engine, async_session, Base
-from app.models.user import User, UserRoleEnum
+from app.models.user import User, UserRole
 from app.models.subject import Subject
 from app.models.consent import Consent
-from app.models.data_point import DataPoint, SourceTypeEnum, DataCategoryEnum
+from app.models.data_point import DataPoint, SourceType, DataCategory
 from app.services.auth import hash_password
 
 # Seed random for reproducibility
@@ -22,8 +22,8 @@ REGIONS = ["Accra", "Kumasi", "Nairobi", "Lagos", "Kampala", "Dakar", "Kigali", 
 COUNTRIES = ["GHA", "KEN", "NGA", "UGA", "SEN", "RWA", "TZA"]
 CURRENCIES = ["GHS", "KES", "NGN", "UGX", "XOF", "RWF", "TZS"]
 
-SOURCE_TYPES = list(SourceTypeEnum)
-CATEGORIES = list(DataCategoryEnum)
+SOURCE_TYPES = list(SourceType)
+CATEGORIES = list(DataCategory)
 
 
 def random_phone_hash():
@@ -73,7 +73,7 @@ async def seed():
             email="admin@trustscore.io",
             hashed_password=hash_password("admin123456"),
             full_name="TrustScore Admin",
-            role=UserRoleEnum.admin,
+            role=UserRole.ADMIN,
             is_active=True,
         )
         session.add(admin)
@@ -84,7 +84,7 @@ async def seed():
             email="lender@demo.com",
             hashed_password=hash_password("lender123456"),
             full_name="Demo Lender",
-            role=UserRoleEnum.lender,
+            role=UserRole.LENDER,
             is_active=True,
         )
         session.add(lender)
@@ -95,7 +95,7 @@ async def seed():
             email="dev@demo.com",
             hashed_password=hash_password("dev123456"),
             full_name="Demo Developer",
-            role=UserRoleEnum.developer,
+            role=UserRole.DEVELOPER,
             is_active=True,
         )
         session.add(dev)
@@ -143,7 +143,7 @@ async def seed():
         for subject in subjects:
             consent = consents[subject.id]
             for source_str in consent.data_sources_consented:
-                source = SourceTypeEnum(source_str)
+                source = SourceType(source_str)
                 num_records = random.randint(20, 100)
                 for _ in range(num_records):
                     days_ago = random.randint(0, 90)
@@ -151,19 +151,19 @@ async def seed():
                     timestamp = now - timedelta(days=days_ago, hours=hour)
 
                     if source_str in ("utility",):
-                        category = DataCategoryEnum.payment
+                        category = DataCategory.PAYMENT
                     elif source_str in ("ecommerce",):
-                        category = DataCategoryEnum.purchase
+                        category = DataCategory.PURCHASE
                     elif source_str in ("behavioral",):
-                        category = DataCategoryEnum.usage
+                        category = DataCategory.USAGE
                     elif source_str == "telecom":
-                        category = random.choice([DataCategoryEnum.purchase, DataCategoryEnum.usage])
+                        category = random.choice([DataCategory.PURCHASE, DataCategory.USAGE])
                     else:
-                        category = random.choice([DataCategoryEnum.payment, DataCategoryEnum.transfer])
+                        category = random.choice([DataCategory.PAYMENT, DataCategory.TRANSFER])
 
                     amount = None
                     currency = None
-                    if category in (DataCategoryEnum.payment, DataCategoryEnum.transfer, DataCategoryEnum.purchase):
+                    if category in (DataCategory.PAYMENT, DataCategory.TRANSFER, DataCategory.PURCHASE):
                         region_idx = REGIONS.index(subject.region) if subject.region in REGIONS else 0
                         amount = round(random.uniform(1, 500), 2)
                         currency = CURRENCIES[region_idx % len(CURRENCIES)]
